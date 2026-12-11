@@ -118,6 +118,7 @@ jobs:
       - name: Create or update GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
         run: |
           set -euo pipefail
@@ -128,5 +129,5 @@ jobs:
           if gh release view "${TAG}" >/dev/null 2>&1; then
             gh release upload "${TAG}" release-assets/* --clobber
           else
-            gh release create "${TAG}" release-assets/* --title "${TAG}" --generate-notes "${PRERELEASE_FLAG[@]}"
+            gh release create "${TAG}" release-assets/* --title "${TAG}" --generate-notes ${PRERELEASE_FLAG[@]+"${PRERELEASE_FLAG[@]}"}
           fi
