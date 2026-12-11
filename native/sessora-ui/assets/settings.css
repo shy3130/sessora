@@ -24,6 +24,13 @@
 .settings-feedback[data-state=ok], .storage-feedback[data-state=ok], .agent-feedback[data-state=ok] { color: var(--ok) }
 .settings-feedback[data-state=error], .storage-feedback[data-state=error], .agent-feedback[data-state=error] { color: var(--danger) }
 .settings-version { font-size: 12px; line-height: 1.8; color: var(--muted); margin-top: 6px; font-variant-numeric: tabular-nums }
+.settings-version-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 6px }
+.settings-version-row .settings-version { margin-top: 0 }
+.settings-update-feedback { font-size: 12px; line-height: 1.8; color: var(--muted); margin-top: 8px; overflow-wrap: anywhere }
+.settings-update-feedback:empty { display: none }
+.settings-update-feedback[data-state=ok] { color: var(--ok) }
+.settings-update-feedback[data-state=warn] { color: var(--warn); font-weight: 500 }
+.settings-update-feedback[data-state=error] { color: var(--danger) }
 .settings-watcher { font-size: 11px; line-height: 1.7; color: var(--ok); margin-top: 6px; font-variant-numeric: tabular-nums }
 .settings-runtime { font: 11px/1.7 var(--mono); color: var(--muted); margin-top: 4px; overflow-wrap: anywhere }
 .settings-runtime[data-state=warn] { color: var(--warn) }

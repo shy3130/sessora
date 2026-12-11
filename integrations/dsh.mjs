@@ -1,5 +1,6 @@
 import { execFile } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
+import { existsSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,9 +16,17 @@ const output = {
   render: (_args, value) => [{ type: 'text', text: value.json }],
 };
 
+function defaultBinary() {
+  for (const rel of ['../dist/sessora', '../../MacOS/sessora']) {
+    const cand = fileURLToPath(new URL(rel, import.meta.url));
+    if (existsSync(cand)) return cand;
+  }
+  return fileURLToPath(new URL('../dist/sessora', import.meta.url));
+}
+
 export function apply(ctx, config = {}) {
   const centerHome = resolve(config.home || process.env.SESSORA_HOME || join(homedir(), '.sessora'));
-  const binary = config.command || fileURLToPath(new URL('../dist/sessora', import.meta.url));
+  const binary = config.command || defaultBinary();
   const runs = new Map(), pending = new Map(), settled = new Set();
   let starting;
   const warn = error => {

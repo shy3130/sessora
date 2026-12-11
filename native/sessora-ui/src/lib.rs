@@ -48,6 +48,7 @@ fn allowed_methods() -> &'static HashSet<&'static str> {
         [
             "handoff.prepare",
             "info",
+            "app.update.check",
             "ui.summary",
             "db.metrics",
             "maintenance.cleanup",

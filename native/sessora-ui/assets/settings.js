@@ -544,13 +544,91 @@ export async function mountSettings(root,options={}){
     node('div',{class:'settings-actions'},helpButton));
 
   // ---------- 关于与运行时自检 ----------
+  const DEFAULT_RELEASES_URL='https://github.com/shy3130/sessora/releases';
+  let updateChecking=false;
   const aboutVersion=node('p',{class:'settings-version','aria-live':'polite'},'正在读取版本…');
+  const updateChip=node('span',{class:'chip',hidden:''});
   const aboutRuntime=node('p',{class:'settings-runtime','aria-live':'polite'},'正在核对运行模式…');
-  const aboutSection=node('section',{class:'settings-section'},
-    node('h2',{class:'settings-heading'},'关于与运行时自检'),
-    aboutVersion,
+  const updateFeedback=node('p',{class:'settings-update-feedback',role:'status','aria-live':'polite'});
+  const updateButtonLabel=node('span',{},'检查更新');
+  const updateButton=node('button',{class:'button',type:'button'},icon('sync'),updateButtonLabel);
+  const downloadLabel=node('span',{},'前往下载新版本');
+  const downloadLink=node('a',{class:'button primary',href:DEFAULT_RELEASES_URL,target:'_blank',rel:'noopener noreferrer',referrerpolicy:'no-referrer',hidden:''},icon('external'),downloadLabel);
+  const releasesLink=node('a',{class:'button quiet',href:DEFAULT_RELEASES_URL,target:'_blank',rel:'noopener noreferrer',referrerpolicy:'no-referrer'},icon('external'),node('span',{},'打开发布页'));
+  const aboutSection=node('section',{class:'settings-section',id:'about','aria-labelledby':'about-heading'},
+    node('h2',{class:'settings-heading',id:'about-heading'},'关于与版本更新'),
+    node('div',{class:'settings-version-row'},aboutVersion,updateChip),
     aboutRuntime,
-    node('p',{class:'settings-lead'},'数据只保存在这台电脑；Sessora 不调用模型、不发送任务。'));
+    updateFeedback,
+    node('div',{class:'settings-actions'},updateButton,downloadLink,releasesLink),
+    node('p',{class:'settings-lead'},'数据只保存在这台电脑；Sessora 不调用模型、不发送任务。仅在你点击「检查更新」时联网查询 GitHub Releases。'));
+
+  function safeReleaseHref(value){
+    const raw=typeof value==='string'?value.trim():'';
+    return raw===DEFAULT_RELEASES_URL||raw.startsWith(DEFAULT_RELEASES_URL+'/')?raw:DEFAULT_RELEASES_URL;
+  }
+  function paintUpdate(result){
+    if(!result)return;
+    const releasesHref=safeReleaseHref(result.releases_url);
+    releasesLink.href=releasesHref;
+    const checked=result.checked_at?'（最近检查 '+time(result.checked_at)+'）':'';
+    if(result.has_update&&result.latest_version){
+      updateChip.className='chip warn';
+      setText(updateChip,'发现新版本 v'+result.latest_version);
+      updateChip.hidden=false;
+      downloadLink.href=safeReleaseHref(result.release_url);
+      setText(downloadLabel,'前往下载 v'+result.latest_version);
+      downloadLink.hidden=false;
+      releasesLink.hidden=true;
+      const published=result.published_at?'，发布于 '+time(result.published_at):'';
+      setText(updateFeedback,'发现新版本 v'+result.latest_version+'（当前 v'+(result.current_version||'')+'）'+published+'。'+checked);
+      updateFeedback.dataset.state='warn';
+    }else if(result.status==='up_to_date'){
+      updateChip.className='chip ok';
+      setText(updateChip,'已是最新');
+      updateChip.hidden=false;
+      downloadLink.hidden=true;
+      releasesLink.hidden=false;
+      setText(updateFeedback,'当前已是最新版本（v'+(result.current_version||result.latest_version||'')+'）。'+checked);
+      updateFeedback.dataset.state='ok';
+    }else{
+      updateChip.hidden=true;
+      downloadLink.hidden=true;
+      releasesLink.hidden=false;
+      setText(updateFeedback,'');
+      delete updateFeedback.dataset.state;
+    }
+    window.dispatchEvent(new CustomEvent('sessora:update-status',{detail:result}));
+  }
+  updateButton.addEventListener('click',()=>run(async()=>{
+    if(updateChecking)return;
+    const started=performance.now();
+    updateChecking=true;
+    updateButton.disabled=true;updateButton.setAttribute('aria-busy','true');
+    setText(updateButtonLabel,'正在检查更新…');
+    setText(updateFeedback,'正在查询 GitHub 最新版本…');
+    delete updateFeedback.dataset.state;
+    try{
+      const result=await rpc('app.update.check',{force:true});
+      if(!disposed)paintUpdate(result);
+    }catch(error){
+      if(!disposed){
+        setText(updateFeedback,errorText(error));
+        updateFeedback.dataset.state='error';
+      }
+      if(error.code==='UNAUTHORIZED')throw error;
+    }finally{
+      const remaining=Math.max(0,320-(performance.now()-started));
+      if(remaining>0)await new Promise(resolve=>setTimeout(resolve,remaining));
+      updateChecking=false;
+      if(!disposed&&updateButton.isConnected){
+        updateButton.disabled=false;updateButton.removeAttribute('aria-busy');
+        setText(updateButtonLabel,'检查更新');
+        restoreFocus(updateButton);
+      }
+    }
+  }));
+
   function paintRuntime(runtime){
     if(!runtime){setText(aboutRuntime,'运行模式未知');delete aboutRuntime.dataset.state;return;}
     const label=runtime.standalone?'独立 Rust 进程运行中':'当前运行环境异常';
@@ -559,12 +637,17 @@ export async function mountSettings(root,options={}){
   }
   async function loadInfo(){
     try{
-      const [info,summary]=await Promise.all([rpc('info'),state.summary?.runtime?Promise.resolve(state.summary):rpc('ui.summary').catch(()=>null)]);
+      const [info,summary,cachedUpdate]=await Promise.all([
+        rpc('info'),
+        state.summary?.runtime?Promise.resolve(state.summary):rpc('ui.summary').catch(()=>null),
+        rpc('app.update.check',{cached_only:true}).catch(()=>null),
+      ]);
       if(disposed)return;
       const version=String(info?.version||'').trim();
       setText(aboutVersion,version?'版本 '+version:'版本未知');
       paintRuntime(summary?.runtime||state.summary?.runtime);
       if(summary?.watcher||state.summary?.watcher)paintWatcher(summary?.watcher||state.summary?.watcher);
+      if(cachedUpdate)paintUpdate(cachedUpdate);
     }catch(error){
       if(disposed)return;
       if(error.code==='UNAUTHORIZED')throw error;

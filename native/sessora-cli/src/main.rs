@@ -1,6 +1,6 @@
 use std::collections::{HashMap, HashSet};
 use std::env;
-use std::io::{self, Read, Write};
+use std::io::{self, IsTerminal, Read, Write};
 use std::path::Path;
 use std::process;
 use std::time::Duration;
@@ -634,10 +634,26 @@ async fn open_browser(url: &str) -> Result<()> {
 
 fn main() {
     let mut args = env::args();
-    let invoked_as_hook = args.next().as_deref().and_then(|path| Path::new(path).file_name()) == Some(std::ffi::OsStr::new("sessora-hook"));
+    let invoked_path = args.next();
+    let invoked_as_hook = invoked_path.as_deref().and_then(|path| Path::new(path).file_name())
+        == Some(std::ffi::OsStr::new("sessora-hook"));
+    let launched_from_app_bundle = cfg!(target_os = "macos")
+        && invoked_path
+            .as_deref()
+            .is_some_and(|path| path.contains(".app/Contents/MacOS/"))
+        && !io::stdin().is_terminal()
+        && !io::stdout().is_terminal();
     let mut argv: Vec<String> = args.collect();
     // Existing trusted hook commands still invoke this basename through a symlink.
-    if invoked_as_hook { argv.splice(..0, ["hook".into(), "codex".into()]); }
+    if invoked_as_hook {
+        argv.splice(..0, ["hook".into(), "codex".into()]);
+    } else if launched_from_app_bundle {
+        // macOS LaunchServices passes -psn_0_... when launching an .app bundle.
+        argv.retain(|arg| !arg.starts_with("-psn_"));
+        if argv.is_empty() {
+            argv.extend(["ui".into(), "--open".into()]);
+        }
+    }
     let result = parse_args(&argv).and_then(|parsed| {
         let mut runtime = if parsed.arg(0) == Some("daemon") && parsed.arg(1) == Some("run") {
             tokio::runtime::Builder::new_multi_thread()

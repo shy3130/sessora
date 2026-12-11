@@ -97,8 +97,46 @@ jobs:
           name: sessora-${{ matrix.asset }}
           path: release-assets/*.tar.gz
 
-  publish:
+  macos-dmg:
     needs: build
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: downloaded-assets
+          merge-multiple: true
+
+      - name: Build universal Sessora.app and DMG
+        run: |
+          set -euo pipefail
+          if [[ "${GITHUB_REF:-}" == refs/tags/* ]]; then
+            TAG="${GITHUB_REF_NAME}"
+          else
+            TAG="dev-${GITHUB_SHA::7}"
+          fi
+          mkdir -p universal-work/arm64 universal-work/x86_64 release-assets
+          tar -xzf "downloaded-assets/sessora-${TAG}-darwin-arm64.tar.gz" -C universal-work/arm64
+          tar -xzf "downloaded-assets/sessora-${TAG}-darwin-x86_64.tar.gz" -C universal-work/x86_64
+          lipo -create \
+            "universal-work/arm64/sessora-${TAG}-darwin-arm64/dist/sessora" \
+            "universal-work/x86_64/sessora-${TAG}-darwin-x86_64/dist/sessora" \
+            -output universal-work/sessora-universal
+          chmod 755 universal-work/sessora-universal
+          sh scripts/package-macos.sh \
+            --binary universal-work/sessora-universal \
+            --version "${TAG}" \
+            --out-app universal-work/Sessora.app \
+            --out-dmg "release-assets/Sessora-${TAG}-macos-universal.dmg"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sessora-macos-dmg
+          path: release-assets/*.dmg
+
+  publish:
+    needs: [build, macos-dmg]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:
@@ -113,7 +151,7 @@ jobs:
         run: |
           set -euo pipefail
           cd release-assets
-          sha256sum *.tar.gz > SHA256SUMS.txt
+          sha256sum *.dmg *.tar.gz > SHA256SUMS.txt
 
       - name: Create or update GitHub Release
         env:

@@ -29,9 +29,11 @@ pub fn find_dsh_plugin() -> String {
     }
     if let Ok(exe) = std::env::current_exe() {
         for ancestor in exe.ancestors().skip(1) {
-            let cand = ancestor.join("integrations/dsh.mjs");
-            if cand.exists() {
-                return cand.to_string_lossy().into_owned();
+            for rel in ["integrations/dsh.mjs", "Resources/integrations/dsh.mjs"] {
+                let cand = ancestor.join(rel);
+                if cand.exists() {
+                    return cand.to_string_lossy().into_owned();
+                }
             }
         }
     }

@@ -91,6 +91,7 @@ try{
     let data;try{data=route.request().postDataJSON();}catch{return route.continue();}
     rpcCalls.push(data.method);
     if(data.method==='agents.settings.set'&&fail.agent){fail.agent=false;await route.fulfill({status:503,contentType:'application/json',body:JSON.stringify({error:'UNAVAILABLE',message:'设置暂时无法保存，请重试。'})});return;}
+    if(data.method==='app.update.check'&&data.params?.force){await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({result:{status:'update_available',current_version:'0.0.1',latest_version:'0.2.0',has_update:true,release_url:'https://github.com/shy3130/sessora/releases/tag/v0.2.0',releases_url:'https://github.com/shy3130/sessora/releases',published_at:'2026-12-12T08:00:00Z',checked_at:'2026-12-12T08:05:00Z'}})});return;}
     if(data.method==='integration.status'&&fail.status){await route.fulfill({status:503,contentType:'application/json',body:JSON.stringify({error:'UNAVAILABLE',message:'状态暂时无法读取，请重试。'})});return;}
     if(data.method==='integration.overview'&&fail.overview){await route.fulfill({status:503,contentType:'application/json',body:JSON.stringify({error:'UNAVAILABLE',message:'共享状态列表暂时无法读取，请重试。'})});return;}
     if(data.method==='integration.open'){
@@ -408,6 +409,13 @@ try{
   await expect(page.locator('.settings-version')).toContainText('版本');
   await expect(page.locator('.settings-section').filter({hasText:'浏览器访问'})).toBeVisible();
   await expect(page.locator('.settings-section').filter({hasText:'关于'})).toBeVisible();
+  await expect(page.locator('#about').getByRole('button',{name:'检查更新'})).toBeVisible();
+  await expect(page.locator('#about').getByRole('link',{name:'打开发布页'})).toHaveAttribute('href','https://github.com/shy3130/sessora/releases');
+  await page.locator('#about').getByRole('button',{name:'检查更新'}).click();
+  await expect(page.locator('#about .chip')).toContainText('发现新版本 v0.2.0');
+  await expect(page.locator('#about .settings-update-feedback')).toContainText('发现新版本 v0.2.0');
+  await expect(page.locator('#about').getByRole('link',{name:'前往下载 v0.2.0'})).toHaveAttribute('href','https://github.com/shy3130/sessora/releases/tag/v0.2.0');
+  await expect(page.locator('#settings')).toHaveClass(/has-update/);
   await page.locator('#storage .storage-disclosure > summary').click();
   await expect(page.locator('#storage .storage-metrics')).toContainText('主库');
   await page.locator('.storage-compact').click();

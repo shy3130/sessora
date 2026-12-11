@@ -3,6 +3,7 @@ pub mod hooks;
 pub mod ingestor;
 pub mod installers;
 pub mod live_registry;
+pub mod update;
 pub mod worktrees;
 
 use std::collections::{HashMap, HashSet};
@@ -63,6 +64,7 @@ struct DaemonCtx {
     installing: AsyncMutex<HashMap<String, Arc<AsyncMutex<()>>>>,
     source_changes: AsyncMutex<()>,
     overview_cache: AsyncMutex<Option<(i64, Value)>>,
+    update_cache: AsyncMutex<Option<(i64, Value)>>,
     shutdown_tx: watch::Sender<bool>,
     stopped: AtomicBool,
 }
@@ -508,6 +510,7 @@ impl DaemonCtx {
                 | "sources.add"
                 | "daemon.stop"
                 | "ui.start"
+                | "app.update.check"
                 | "integration.project"
                 | "integration.live"
                 | "integration.open"
@@ -517,6 +520,25 @@ impl DaemonCtx {
         ) {
             demand!(scope.is_admin(), "FORBIDDEN", "Operator scope required");
             match method {
+                "app.update.check" => {
+                    let cached_only = params["cached_only"].as_bool().unwrap_or(false);
+                    let force = params["force"].as_bool().unwrap_or(false);
+                    {
+                        let guard = self.update_cache.lock().await;
+                        if let Some((at, ref val)) = *guard {
+                            let ttl = if cached_only { 12 * 60 * 60 * 1000 } else { 60 * 1000 };
+                            if (!force || cached_only) && now_ms() - at < ttl {
+                                return Ok(val.clone());
+                            }
+                        }
+                    }
+                    if cached_only {
+                        return Ok(update::idle_payload());
+                    }
+                    let res = update::check_latest_release().await?;
+                    *self.update_cache.lock().await = Some((now_ms(), res.clone()));
+                    return Ok(res);
+                }
                 "daemon.stop" => {
                     let me = self.clone();
                     tokio::spawn(async move {
@@ -915,6 +937,7 @@ pub async fn run_daemon(home: Option<&str>, options: DaemonOptions) -> Result<()
         installing: AsyncMutex::new(HashMap::new()),
         source_changes: AsyncMutex::new(()),
         overview_cache: AsyncMutex::new(None),
+        update_cache: AsyncMutex::new(None),
         shutdown_tx: shutdown_tx.clone(),
         stopped: AtomicBool::new(false),
     });

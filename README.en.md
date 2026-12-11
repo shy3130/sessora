@@ -37,6 +37,14 @@ Connect your local AI coding conversations by project—switch tools without los
 
 ## Quick Start
 
+### macOS Installer (Recommended)
+
+Download **`Sessora-*-macos-universal.dmg`** (supports both Apple Silicon and Intel) from [GitHub Releases](https://github.com/shy3130/sessora/releases), drag **`Sessora.app`** into **Applications**, and launch it normally.
+
+> **First-launch note**: Releases are not Apple-notarized yet. If macOS Gatekeeper blocks the first launch, go to **System Settings → Privacy & Security → Open Anyway** (or run `xattr -dr com.apple.quarantine /Applications/Sessora.app`).
+
+### Build from Source
+
 Requires Rust and Cargo (building and running Sessora does **not** require Node.js; macOS is the primary verified platform).
 
 ```sh
@@ -44,7 +52,7 @@ Requires Rust and Cargo (building and running Sessora does **not** require Node.
 ./dist/sessora ui --open
 ```
 
-On macOS, you can also double-click **打开 Sessora.command**.
+On macOS, you can also run `./scripts/package-macos.sh` to build `dist/Sessora.app` and a `.dmg` locally, or double-click **打开 Sessora.command**.
 
 - **Sessions & Continuation**: Filter and search history by project, source, or keyword, verify verbatim transcripts, or copy context manually.
 - **Connect AI Tools**: Save read-only client configs for the selected project only (never bulk-enables unrelated projects).

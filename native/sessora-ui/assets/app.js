@@ -226,6 +226,15 @@ async function refreshReadyPill(){
   paintReadyPill();
 }
 window.addEventListener('sessora:clients-changed',()=>{void refreshReadyPill();});
+function paintUpdateIndicator(detail){
+  const btn=$('settings');
+  if(!btn)return;
+  const has=Boolean(detail?.has_update&&detail?.latest_version);
+  btn.classList.toggle('has-update',has);
+  if(has)btn.title='发现新版本 v'+detail.latest_version+'，前往「设置 → 关于与版本更新」查看';
+  else btn.removeAttribute('title');
+}
+window.addEventListener('sessora:update-status',event=>paintUpdateIndicator(event.detail));
 document.addEventListener('keydown',event=>{
   if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k'&&!$('dialog').open){event.preventDefault();run(focusSearch);}
 });
@@ -256,6 +265,7 @@ async function start(){
   if(summary)state.summary=summary;
   if(overview){state.overview=overview;state.overviewError=null;}
   paintReadyPill();
+  void rpc('app.update.check',{cached_only:true}).then(paintUpdateIndicator).catch(()=>{});
   if(bootError)showBootError();
   // Unknown ?source=... or an oversized ?q= falls back cleanly instead of
   // filtering the catalog to nothing or round-tripping a huge string.

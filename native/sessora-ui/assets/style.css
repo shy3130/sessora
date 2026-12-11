@@ -103,6 +103,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round
 .header-utilities .button:hover { color: var(--ink); background: var(--rail) }
 .header-utilities .button.active { color: var(--ink); background: var(--rail); font-weight: 600 }
 .header-utilities .button svg { width: 15px; height: 15px }
+.header-utilities .button.has-update { position: relative }
+.header-utilities .button.has-update::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--warn); flex: none }
 .ready-pill {
   display: inline-flex; align-items: center; gap: 6px;
   min-height: 28px; max-width: 185px; padding: 2px 8px;

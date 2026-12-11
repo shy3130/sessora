@@ -37,6 +37,14 @@
 
 ## 快速开始
 
+### macOS 安装包（推荐）
+
+前往 [GitHub Releases](https://github.com/shy3130/sessora/releases) 下载 **`Sessora-*-macos-universal.dmg`**（同时支持 Apple Silicon 与 Intel），打开后将 **`Sessora.app`** 拖入「应用程序」文件夹即可双击启动。
+
+> **首次打开提示**：当前安装包暂未经过 Apple 开发者公证。如 macOS 提示“无法验证开发者”，请打开「系统设置 → 隐私与安全性」点击 **仍要打开**（或在终端执行 `xattr -dr com.apple.quarantine /Applications/Sessora.app`）。
+
+### 从源码构建
+
 需要 Rust 与 Cargo（构建和运行 Sessora 本身**无需 Node.js**；主要验证环境为 macOS）。
 
 ```sh
@@ -44,7 +52,7 @@
 ./dist/sessora ui --open
 ```
 
-macOS 也可直接双击 **打开 Sessora.command** 启动。
+macOS 也可运行 `./scripts/package-macos.sh` 在本地生成 `dist/Sessora.app` 与 `.dmg` 安装包，或直接双击 **打开 Sessora.command** 启动。
 
 - **对话与续聊**：按项目、来源和关键词检索历史，分页核对原文或手工复制前情。
 - **连接 AI 工具**：仅为当前选中项目配置只读历史接入，不批量开启其他项目。
