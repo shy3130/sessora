@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="276" viewBox="0 0 880 276" role="img" aria-labelledby="title">
+  <title id="title">Sessora 本机只读工作流：零进程注入、不代理流量、不触发平台风控</title>
+  <rect x="0.5" y="0.5" width="879" height="275" rx="18" fill="#ffffff" stroke="#e6e6e3"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif">
+    <!-- Left: Local AI Clients -->
+    <text x="141" y="38" text-anchor="middle" font-size="11" font-weight="600" letter-spacing="0.04em" fill="#595961">本机 AI 工具</text>
+
+    <rect x="24" y="54" width="112" height="34" rx="8" fill="#f8f8f7" stroke="#e4e4e2"/>
+    <circle cx="38" cy="71" r="3.5" fill="#2c5540"/>
+    <text x="48" y="75" font-size="11.5" font-weight="500" fill="#18181b">Codex</text>
+
+    <rect x="146" y="54" width="112" height="34" rx="8" fill="#f8f8f7" stroke="#e4e4e2"/>
+    <circle cx="160" cy="71" r="3.5" fill="#6e452d"/>
+    <text x="170" y="75" font-size="11.5" font-weight="500" fill="#18181b">Claude Code</text>
+
+    <rect x="24" y="98" width="112" height="34" rx="8" fill="#f8f8f7" stroke="#e4e4e2"/>
+    <circle cx="35" cy="115" r="3.5" fill="#6e452d"/>
+    <text x="44" y="119" font-size="11" font-weight="500" fill="#18181b">Claude Desktop</text>
+
+    <rect x="146" y="98" width="112" height="34" rx="8" fill="#f8f8f7" stroke="#e4e4e2"/>
+    <circle cx="160" cy="115" r="3.5" fill="#384e80"/>
+    <text x="170" y="119" font-size="11.5" font-weight="500" fill="#18181b">DSH</text>
+
+    <rect x="24" y="142" width="112" height="34" rx="8" fill="#f8f8f7" stroke="#e4e4e2"/>
+    <circle cx="38" cy="159" r="3.5" fill="#5d456b"/>
+    <text x="48" y="163" font-size="11.5" font-weight="500" fill="#18181b">ZCode</text>
+
+    <rect x="146" y="142" width="112" height="34" rx="8" fill="#f8f8f7" stroke="#e4e4e2"/>
+    <circle cx="160" cy="159" r="3.5" fill="#1a5258"/>
+    <text x="170" y="163" font-size="11.5" font-weight="500" fill="#18181b">Antigravity</text>
+
+    <text x="141" y="196" text-anchor="middle" font-size="11" fill="#595961">只读本机落盘会话日志</text>
+
+    <!-- Connector 1 -->
+    <text x="300" y="103" text-anchor="middle" font-size="11" font-weight="500" fill="#595961">只读解析</text>
+    <line x1="268" y1="115" x2="328" y2="115" stroke="#9db2a5" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M324 110.5 L332 115 L324 119.5" fill="none" stroke="#9db2a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Center: Sessora Hub -->
+    <rect x="344" y="28" width="192" height="168" rx="14" fill="#f4f8f5" stroke="#cfe0d6"/>
+    <g transform="translate(440 68) scale(0.56) translate(-32 -32)">
+      <path fill="#203c32" d="M57 8H25C14 8 7 15 7 25c0 8 6 13 14 13h2l10-10h-9c-4 0-6-2-6-4.5S20.5 18 25 18h22Z"/>
+      <path fill="#58744a" transform="rotate(180 32 32)" d="M57 8H25C14 8 7 15 7 25c0 8 6 13 14 13h2l10-10h-9c-4 0-6-2-6-4.5S20.5 18 25 18h22Z"/>
+    </g>
+    <text x="440" y="114" text-anchor="middle" font-size="17" font-weight="700" fill="#203c32">Sessora</text>
+    <text x="440" y="134" text-anchor="middle" font-size="11.5" fill="#595961">本机 Rust 单二进制</text>
+
+    <rect x="360" y="152" width="78" height="24" rx="12" fill="#ffffff" stroke="#d5e2da"/>
+    <text x="399" y="168" text-anchor="middle" font-size="10.5" font-weight="600" fill="#203c32">SQLite FTS5</text>
+
+    <rect x="444" y="152" width="76" height="24" rx="12" fill="#ffffff" stroke="#d5e2da"/>
+    <text x="482" y="168" text-anchor="middle" font-size="10.5" font-weight="600" fill="#203c32">按项目隔离</text>
+
+    <!-- Connector 2 -->
+    <text x="580" y="103" text-anchor="middle" font-size="11" font-weight="500" fill="#58744a">MCP / 原生扩展</text>
+    <line x1="548" y1="115" x2="608" y2="115" stroke="#58744a" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M604 110.5 L612 115 L604 119.5" fill="none" stroke="#58744a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Right: On-Demand Context -->
+    <text x="740" y="38" text-anchor="middle" font-size="11" font-weight="600" letter-spacing="0.04em" fill="#595961">按需续聊与核对</text>
+
+    <rect x="624" y="54" width="232" height="38" rx="8" fill="#f8f8f7" stroke="#e4e4e2"/>
+    <circle cx="642" cy="73" r="3" fill="#58744a"/>
+    <text x="655" y="77" font-size="12" font-weight="500" fill="#18181b">跨工具全文检索与项目归组</text>
+
+    <rect x="624" y="100" width="232" height="38" rx="8" fill="#f8f8f7" stroke="#e4e4e2"/>
+    <circle cx="642" cy="119" r="3" fill="#58744a"/>
+    <text x="655" y="123" font-size="12" font-weight="500" fill="#18181b">分页直达对话原文与引用</text>
+
+    <rect x="624" y="146" width="232" height="38" rx="8" fill="#f8f8f7" stroke="#e4e4e2"/>
+    <circle cx="642" cy="165" r="3" fill="#58744a"/>
+    <text x="655" y="169" font-size="12" font-weight="500" fill="#18181b">按项目接入 · 独立收录/读取开关</text>
+
+    <!-- Bottom Trust Strip -->
+    <rect x="24" y="214" width="832" height="40" rx="10" fill="#f4f7f5"/>
+
+    <g transform="translate(52 227)">
+      <path d="M2 7.5 L5.5 11 L12 3.5" fill="none" stroke="#203c32" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="20" y="11" font-size="12" font-weight="600" fill="#203c32">不注入客户端进程</text>
+    </g>
+
+    <g transform="translate(254 227)">
+      <path d="M2 7.5 L5.5 11 L12 3.5" fill="none" stroke="#203c32" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="20" y="11" font-size="12" font-weight="600" fill="#203c32">不拦截或代理模型流量</text>
+    </g>
+
+    <g transform="translate(476 227)">
+      <path d="M2 7.5 L5.5 11 L12 3.5" fill="none" stroke="#203c32" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="20" y="11" font-size="12" font-weight="600" fill="#203c32">不碰账号与 API Key</text>
+    </g>
+
+    <g transform="translate(684 227)">
+      <path d="M2 7.5 L5.5 11 L12 3.5" fill="none" stroke="#203c32" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="20" y="11" font-size="12" font-weight="600" fill="#203c32">不触发平台风控</text>
+    </g>
+  </g>
+</svg>

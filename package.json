@@ -1,0 +1,38 @@
+{
+  "name": "sessora",
+  "version": "0.0.1",
+  "description": "Local, read-only cross-agent session history hub for AI coding tools",
+  "private": true,
+  "license": "MIT",
+  "homepage": "https://github.com/shy3130/sessora",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shy3130/sessora.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24.13.0"
+  },
+  "scripts": {
+    "sessora": "./dist/sessora",
+    "build": "./scripts/build.sh",
+    "check": "pnpm check:tokens && pnpm check:copy && pnpm check:docs && pnpm build && pnpm test && pnpm bench",
+    "check:tokens": "node scripts/check-tokens.ts",
+    "check:copy": "node scripts/check-copy.ts",
+    "test": "sh scripts/cargo.sh test --workspace",
+    "bench": "sh scripts/cargo.sh run --release --quiet -p sessora-store --example history_bench -- ingest",
+    "bench:project": "sh scripts/cargo.sh run --release --quiet -p sessora-store --example history_bench -- project",
+    "smoke:native": "sh scripts/cargo.sh test -p sessora-cli --test runtime",
+    "smoke:ui": "node scripts/smoke-sharing-ui.ts",
+    "audit:ui": "node scripts/audit-ui.ts",
+    "audit:first-run": "AUDIT_SCENARIO=empty node scripts/audit-ui.ts",
+    "perf:ui": "node scripts/perf-ui.ts",
+    "scale:ui": "node scripts/scale-ui.ts",
+    "check:docs": "node scripts/check-docs.ts",
+    "smoke:markdown": "node scripts/smoke-markdown.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1"
+  },
+  "packageManager": "pnpm@9.10.0"
+}

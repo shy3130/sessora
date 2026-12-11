@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Sessora</title>
+  <rect width="64" height="64" rx="14" fill="#ffffff"/>
+  <g transform="translate(32 32) scale(0.82) translate(-32 -32)">
+    <path fill="#203c32" d="M57 8H25C14 8 7 15 7 25c0 8 6 13 14 13h2l10-10h-9c-4 0-6-2-6-4.5S20.5 18 25 18h22Z"/>
+    <path fill="#58744a" transform="rotate(180 32 32)" d="M57 8H25C14 8 7 15 7 25c0 8 6 13 14 13h2l10-10h-9c-4 0-6-2-6-4.5S20.5 18 25 18h22Z"/>
+  </g>
+</svg>

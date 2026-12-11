@@ -1,0 +1,17 @@
+[package]
+name = "sessora-daemon"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+sessora-core = { path = "../sessora-core" }
+sessora-store = { path = "../sessora-store" }
+sessora-adapters = { path = "../sessora-adapters" }
+sessora-ui = { path = "../sessora-ui" }
+chrono.workspace = true
+notify.workspace = true
+regex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true

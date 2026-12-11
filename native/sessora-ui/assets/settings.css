@@ -1,0 +1,150 @@
+/* Settings: pure single column separated by hairlines. No decorative card nesting. */
+.workspace.settings {
+  overflow-y: auto; scrollbar-width: thin;
+  background: var(--surface);
+}
+.settings-page {
+  max-width: 780px; margin-inline: auto;
+  padding: 20px clamp(16px, 3vw, 28px) 48px;
+}
+.settings-section {
+  min-width: 0;
+  padding-block: 24px;
+  border-top: 1px solid var(--line-soft);
+}
+.settings-section:first-child { border-top: 0; padding-top: 4px }
+.settings-section:last-child { padding-bottom: 0 }
+.settings-heading { font-size: 14px; font-weight: 600; line-height: 1.5; letter-spacing: -.01em; color: var(--ink); scroll-margin-top: 16px }
+.settings-heading:focus { width: fit-content; max-width: 100% }
+.settings-heading:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: var(--r-xs) }
+.settings-lead { font-size: 12px; line-height: 1.8; color: var(--muted); margin-top: 4px; max-width: 62ch }
+.settings-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px }
+.settings-feedback, .storage-feedback, .agent-feedback { font-size: 12px; line-height: 1.8; color: var(--muted); margin-top: 10px; overflow-wrap: anywhere }
+.settings-feedback:empty, .storage-feedback:empty, .agent-feedback:empty { display: none }
+.settings-feedback[data-state=ok], .storage-feedback[data-state=ok], .agent-feedback[data-state=ok] { color: var(--ok) }
+.settings-feedback[data-state=error], .storage-feedback[data-state=error], .agent-feedback[data-state=error] { color: var(--danger) }
+.settings-version { font-size: 12px; line-height: 1.8; color: var(--muted); margin-top: 6px; font-variant-numeric: tabular-nums }
+.settings-watcher { font-size: 11px; line-height: 1.7; color: var(--ok); margin-top: 6px; font-variant-numeric: tabular-nums }
+.settings-runtime { font: 11px/1.7 var(--mono); color: var(--muted); margin-top: 4px; overflow-wrap: anywhere }
+.settings-runtime[data-state=warn] { color: var(--warn) }
+
+/* Agent policies share a stable matrix on desktop and labelled controls on phones. */
+.agent-settings-guide { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; margin-top: 14px; font-size: 12px; line-height: 1.7 }
+.agent-settings-guide dt { font-weight: 600; color: var(--ink-2) }
+.agent-settings-guide dd { margin: 3px 0 0; color: var(--muted) }
+.agent-settings-head, .agent-setting-row { display: grid; grid-template-columns: minmax(0, 1fr) 132px 132px; gap: 16px; align-items: center }
+.agent-settings-head { margin-top: 20px; padding-bottom: 8px; font-size: 11px; color: var(--muted); border-bottom: 1px solid var(--line) }
+.agent-setting-row { padding-block: 12px; border-bottom: 1px solid var(--line-soft) }
+.agent-setting-name { min-width: 0 }
+.agent-source-count { margin-top: 5px; font-size: 11px; line-height: 1.7; color: var(--muted) }
+.agent-setting-label { display: none; font-size: 11px; color: var(--muted); line-height: 1.7 }
+.agent-switch { min-height: 44px; padding: 6px 4px; gap: 8px; border-color: transparent; background: transparent; font-size: 12px; white-space: nowrap }
+.agent-switch:hover { background: var(--field); border-color: var(--line) }
+.agent-switch-track { display: inline-flex; align-items: center; flex: none; width: 34px; height: 20px; padding: 2px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--line-soft) }
+.agent-switch-track > span { width: 14px; height: 14px; border: 1px solid var(--muted); border-radius: 999px; background: var(--surface); transition: transform 160ms ease-out }
+.agent-switch[aria-checked=true] .agent-switch-track { border-color: var(--accent); background: var(--accent) }
+.agent-switch[aria-checked=true] .agent-switch-track > span { transform: translateX(14px); border-color: var(--surface) }
+.agent-switch[aria-busy=true] { cursor: progress }
+
+.storage-summary { font-size: 13px; line-height: 1.7; color: var(--ink-2); margin-top: 10px; font-variant-numeric: tabular-nums }
+.storage-disclosure { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line-soft) }
+.storage-disclosure > summary { cursor: pointer; min-height: 32px; display: list-item; align-content: center; width: fit-content; font-size: 12px; color: var(--muted) }
+.storage-disclosure > summary:hover { color: var(--ink) }
+.storage-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; margin: 12px 0 0; background: var(--line-soft); border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft) }
+.storage-metric { background: var(--surface); padding: 11px 12px 11px 0; display: grid; gap: 3px }
+.storage-metric dt { font-size: 11px; color: var(--muted) }
+.storage-metric dd { margin: 0; font-size: 15px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums }
+.storage-metric-sub { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; overflow-wrap: anywhere }
+
+/* Sources */
+.source-list { display: grid; margin-top: 14px }
+.source-row { padding: 12px 0 }
+.source-row + .source-row { border-top: 1px solid var(--line-soft) }
+.source-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 9px; min-width: 0 }
+.source-id { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 11px/1.6 var(--mono); color: var(--ink-2) }
+.source-directory { margin-top: 5px; font: 11px/1.65 var(--mono); color: var(--muted); overflow-wrap: anywhere }
+.source-add-form { margin-top: 12px; padding-block: 12px; border-block: 1px solid var(--line-soft) }
+.source-add-fields { display: grid; grid-template-columns: minmax(110px, 1fr) minmax(0, 4fr); gap: 12px; align-items: start }
+.source-add-actions { margin-top: 10px }
+.source-meta { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 6px; font-size: 11px; line-height: 1.7; color: var(--muted); font-variant-numeric: tabular-nums }
+.source-meta > span { white-space: nowrap }
+.source-meta > span + span::before { content: '·'; margin-inline-end: 8px; color: var(--line-strong) }
+.source-error { margin-top: 6px; font-size: 11px; color: var(--muted) }
+.source-error > summary { cursor: pointer; min-height: 30px; display: list-item; align-content: center; width: fit-content; color: var(--warn) }
+.source-error > summary:hover { color: var(--ink) }
+.source-error-text { margin-top: 4px; padding: 8px 12px; border-left: 2px solid var(--line-strong); background: var(--field); font: 11px/1.7 var(--mono); color: var(--danger); overflow-wrap: anywhere; white-space: pre-wrap }
+.source-empty { margin-top: 12px; font-size: 12px; line-height: 1.8; color: var(--muted) }
+
+/* Read failure */
+.settings-error { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 14px }
+.settings-error p { flex: 1 1 240px; min-width: 0; font-size: 12px; line-height: 1.8; color: var(--danger); overflow-wrap: anywhere }
+.settings-error .button { flex: none }
+
+/* Sync jobs */
+.jobs-disclosure { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--line-soft) }
+.jobs-disclosure > summary { cursor: pointer; min-height: 32px; display: list-item; align-content: center; width: fit-content; font-size: 12px; color: var(--muted) }
+.jobs-disclosure > summary:hover { color: var(--ink) }
+.jobs-disclosure[open] > summary { color: var(--ink) }
+.table-scroll { max-width: 100%; margin-top: 8px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--scrollbar) transparent; border: 1px solid var(--line); border-radius: var(--r-sm) }
+.table-scroll:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px }
+.jobs-table { width: 100%; min-width: 400px; border-collapse: collapse; font-size: 12px }
+.jobs-table caption { text-align: left }
+.jobs-table th { padding: 8px 12px; background: var(--field); border-bottom: 1px solid var(--line-soft); color: var(--muted); font-size: 10px; font-weight: 500; letter-spacing: .03em; text-align: left; white-space: nowrap }
+.jobs-table td { padding: 8px 12px; border-top: 1px solid var(--line-soft); color: var(--ink-2); line-height: 1.7; vertical-align: top }
+.jobs-table tbody tr:first-child td { border-top: 0 }
+.jobs-table td:first-child, .jobs-table td:last-child { font-variant-numeric: tabular-nums; white-space: nowrap }
+.jobs-table td:last-child { text-align: right }
+.jobs-table .job-source { min-width: 96px; overflow-wrap: anywhere }
+.job-state { color: var(--muted) }
+.job-state.ok { color: var(--ok) }
+.job-state.running, .job-state.queued { color: var(--warn) }
+.job-state.partial { color: var(--warn) }
+.job-state.error { color: var(--danger) }
+.job-state.cancelled { color: var(--muted) }
+
+/* Help dialog */
+.help { display: grid; gap: 14px }
+.help-heading { font-size: 13px; font-weight: 600; line-height: 1.5; color: var(--ink) }
+.help-steps { display: grid; gap: 10px; margin: 0; padding-left: 1.5em }
+.help-steps li { padding-left: 2px; font-size: 12px; line-height: 1.8; color: var(--muted) }
+.help-steps strong { display: block; font-weight: 600; color: var(--ink-2) }
+.help-steps span { overflow-wrap: anywhere }
+.shortcut-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none }
+.shortcut-list li { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 10px; padding: 3px 0; font-size: 12px; line-height: 1.8; color: var(--muted) }
+.shortcut-list kbd { justify-self: start; padding: 1px 6px; border: 1px solid var(--line); border-radius: var(--r-xs); background: var(--field); color: var(--ink-2); font: 11px/1.6 var(--sans); white-space: nowrap }
+.help .settings-actions { margin-top: 2px }
+.help .hint { max-width: 52ch }
+
+@media (max-width: 700px) {
+  .settings-page { padding: 16px 18px 40px }
+  .settings-section { padding-block: 20px }
+  .settings-page .button { min-height: 44px }
+  .agent-settings-guide { grid-template-columns: 1fr; gap: 8px }
+  .agent-settings-head { display: none }
+  .agent-settings-list { margin-top: 16px; border-top: 1px solid var(--line) }
+  .agent-setting-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 14px }
+  .agent-setting-name { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px }
+  .agent-source-count { margin-top: 0 }
+  .agent-setting-label { display: block }
+  .source-error > summary, .jobs-disclosure > summary, .storage-disclosure > summary { min-height: 44px }
+  .source-meta { gap: 2px 12px }
+  .source-add-fields { grid-template-columns: minmax(0, 1fr) }
+  .source-add-form input, .source-add-form select { min-height: 44px; font-size: 16px }
+  .source-add-actions .button { min-height: 44px }
+  .source-meta > span + span::before { display: none }
+}
+@media (max-height: 560px) {
+  .settings-page { padding-top: 14px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .settings-page, .settings-page * { transition: none !important; animation: none !important; scroll-behavior: auto !important }
+}
+@media (forced-colors: active) {
+  .agent-switch-track { border-color: ButtonText; background: Canvas }
+  .agent-switch[aria-checked=true] .agent-switch-track { border-color: Highlight; background: Highlight }
+  .agent-switch-track > span { border-color: ButtonText; background: ButtonText }
+  .table-scroll, .source-row + .source-row { border-color: CanvasText }
+  .jobs-table th, .jobs-table td, .source-error-text { border-color: CanvasText }
+  .settings-heading:focus { outline: 2px solid Highlight; outline-offset: 3px }
+  .job-state { forced-color-adjust: none }
+}

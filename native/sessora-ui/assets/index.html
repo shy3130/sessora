@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="workspace" data-page="library">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <title>Sessora · 对话与续聊</title>
+  <link rel="icon" type="image/svg+xml" href="/sessora-icon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/sharing.css">
+  <link rel="stylesheet" href="/settings.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#workspace">跳到主要内容</a>
+<header class="app-header">
+  <a class="brand" href="/" aria-label="Sessora 首页"><svg class="brand-logo" viewBox="0 0 260 64" aria-hidden="true"><use href="/sessora-logo.svg#signature"/></svg></a>
+  <nav class="main-navigation" aria-label="主导航">
+    <a class="nav-item" data-view="library" href="/">对话与续聊</a>
+    <a class="nav-item" data-view="integration" href="/?view=integration">连接 AI 工具</a>
+  </nav>
+  <div class="header-utilities">
+    <a id="ready-clients" class="ready-pill" href="/?view=integration" title="查看本机已连接的 AI 工具">检查工具中</a>
+    <span id="connection" class="connection" role="status">正在连接…</span>
+    <button id="settings" class="button quiet" type="button" data-view="settings"><svg class="nav-glyph" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7h5m4 0h7M4 17h9m4 0h3M9 4h4v6H9zM13 14h4v6h-4z"/></svg>设置</button>
+  </div>
+</header>
+<div class="shell">
+  <main>
+    <header class="topbar">
+      <div class="page-heading"><h1 id="page-title" tabindex="-1">对话与续聊</h1><p id="page-description"></p></div>
+    </header>
+    <section id="workspace" class="workspace" tabindex="-1" aria-label="内容区"></section>
+  </main>
+</div>
+<div id="toast" class="toast" aria-hidden="true" hidden></div>
+<span id="live-announcer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></span>
+<dialog id="dialog" aria-labelledby="dialog-title" aria-modal="true"><div class="dialog-top"><h2 id="dialog-title" tabindex="-1"></h2><button id="dialog-close" class="icon-button" aria-label="关闭" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div><div id="dialog-body"></div></dialog>
+</body>
+</html>

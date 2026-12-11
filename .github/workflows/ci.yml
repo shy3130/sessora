@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Run static token, copy, and doc checks
+        run: |
+          node scripts/check-tokens.ts
+          node scripts/check-copy.ts
+          node scripts/check-docs.ts
+
+  rust:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "native -> target"
+
+      - name: Build release binary
+        run: ./scripts/build.sh
+
+      - name: Run workspace tests
+        run: sh scripts/cargo.sh test --workspace
+
+      - name: Run ingest & project benchmarks
+        run: |
+          sh scripts/cargo.sh run --release --quiet -p sessora-store --example history_bench -- ingest
+          sh scripts/cargo.sh run --release --quiet -p sessora-store --example history_bench -- project
+
+  ui-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "native -> target"
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: "pnpm"
+
+      - name: Install JS dev dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Build release binary
+        run: ./scripts/build.sh
+
+      - name: Run UI smoke & Markdown tests
+        run: |
+          pnpm smoke:ui
+          pnpm smoke:markdown

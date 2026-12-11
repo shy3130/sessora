@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.sessora/
+coverage/
+.DS_Store
+native/target/
+.pnpm-store/
+.codex/
+.zcode/
+.impeccable/
+.mcp.json

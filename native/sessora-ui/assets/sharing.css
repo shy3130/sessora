@@ -1,0 +1,245 @@
+/* Client setup: quiet flat hairline rows beside a clean project sidebar. No card soup. */
+.workspace.integration { height: 100%; min-height: 0; overflow: hidden }
+
+.sharing-page {
+  display: grid; grid-template-columns: 272px minmax(0, 1fr);
+  height: 100%; min-height: 0; min-width: 0;
+  background: var(--surface);
+}
+
+/* ---------- left column: projects ---------- */
+.sharing-sidebar {
+  display: flex; flex-direction: column; min-height: 0; min-width: 0;
+  padding: 14px 12px 12px;
+  border-right: 1px solid var(--line);
+  background: var(--field);
+}
+.sharing-side-fixed { flex: none; display: grid; gap: 8px; padding: 0 2px 10px }
+.sharing-side-title { font-size: 13px; font-weight: 600; color: var(--ink) }
+.sharing-search { position: relative }
+.sharing-search .search-field { min-height: 36px; padding: 6px 10px 6px 30px; font-size: 12px }
+.sharing-search .search-field:focus { border-color: var(--ink) }
+.sharing-search svg { top: 50%; left: 10px; transform: translateY(-50%); width: 14px; height: 14px }
+
+.sharing-list, .sharing-fold-list { list-style: none; margin: 0; padding: 0 }
+.sharing-list {
+  flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 2px;
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  margin-inline: -4px; padding: 2px 4px;
+}
+.sharing-project-item { flex: none; min-width: 0 }
+.sharing-project {
+  display: grid; align-content: center; gap: 3px; width: 100%; min-height: 52px; padding: 8px 10px;
+  border: 0; border-radius: var(--r-sm);
+  background: transparent; color: var(--ink-2); text-align: left;
+  transition: background-color .1s;
+}
+.sharing-project:hover { background: var(--rail) }
+.sharing-project[aria-pressed=true] { background: var(--soft) }
+.sharing-project:focus-visible { outline-offset: -2px }
+.sharing-project:disabled { opacity: .6; cursor: default }
+.sharing-project-name {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 14px; line-height: 1.45; font-weight: 500; color: var(--ink);
+}
+.sharing-project[aria-pressed=true] .sharing-project-name { font-weight: 600 }
+.sharing-project-meta {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 2px 8px;
+  font-size: 11px; line-height: 1.5; color: var(--muted); font-variant-numeric: tabular-nums;
+}
+.sharing-project-meta .chip { padding: 0; background: transparent; color: inherit }
+.sharing-project-meta .chip.ok { color: var(--ok) }
+.sharing-project-meta .chip.warn { color: var(--warn) }
+.sharing-project-path {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 11px; line-height: 1.5; color: var(--muted);
+}
+.sharing-no-match { padding: 10px 8px; font-size: 11px; line-height: 1.7; color: var(--muted) }
+
+.sharing-fold, .sharing-hidden-fold, .sharing-add {
+  flex: none; margin-top: 8px; padding-top: 4px; border-top: 1px solid var(--line-soft);
+}
+.sharing-fold > summary, .sharing-hidden-fold > summary {
+  cursor: pointer; display: list-item; align-content: center; min-height: 32px;
+  padding: 6px; border-radius: var(--r-xs); font-size: 11px; color: var(--muted);
+}
+.sharing-fold > summary:hover, .sharing-hidden-fold > summary:hover { color: var(--ink); background: var(--rail) }
+.sharing-fold-list {
+  display: flex; flex-direction: column; gap: 2px;
+  max-height: 236px; overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-width: thin; padding: 2px 0;
+}
+.sharing-add > summary {
+  cursor: pointer; display: list-item; align-content: center; min-height: 32px;
+  padding: 6px; border-radius: var(--r-xs); font-size: 11px; font-weight: 500; color: var(--ink-2);
+}
+.sharing-add > summary:hover { background: var(--rail); color: var(--ink) }
+.sharing-add-form { display: grid; gap: 10px; padding: 8px 2px 4px }
+.sharing-add-form .form-field label { font-size: 11px }
+.sharing-add-form .hint { font-size: 10px }
+.sharing-add-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
+
+/* ---------- right column: clean settings-style tool list ---------- */
+.sharing-detail {
+  min-width: 0; min-height: 0;
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  background: var(--surface);
+}
+.sharing-detail-body {
+  width: 100%; max-width: 760px;
+  margin-inline: auto;
+  padding: clamp(24px, 3.5vw, 36px) clamp(20px, 4vw, 44px) 52px;
+  display: grid; gap: 24px;
+}
+.sharing-detail-head {
+  display: grid; gap: 4px;
+  padding-bottom: 14px; border-bottom: 1px solid var(--line-soft);
+}
+.sharing-detail-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px }
+.sharing-detail-name {
+  min-width: 0; font-size: 19px; line-height: 1.4; font-weight: 600;
+  letter-spacing: -.015em; color: var(--ink); overflow-wrap: anywhere;
+}
+.sharing-head-tools { margin-left: auto; display: inline-flex; align-items: center; gap: 6px }
+.sharing-detail-path {
+  min-width: 0; font: 11px/1.7 var(--mono); color: var(--muted); overflow-wrap: anywhere;
+}
+@media (width <= 700px) {
+  .sharing-detail-path { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+}
+
+.sharing-wizard-hero {
+  display: grid; gap: 10px; padding-bottom: 18px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.sharing-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px }
+.sharing-primary { min-width: 156px; min-height: 38px; padding: 7px 16px; font-size: 13px; font-weight: 550 }
+.sharing-primary[aria-busy=true] { opacity: .8 }
+.sharing-copy { min-height: 34px; font-size: 12px }
+.sharing-receipt { min-height: 18px; font-size: 12px; line-height: 1.7; color: var(--muted); overflow-wrap: anywhere }
+.sharing-receipt[data-state=success] { color: var(--ok) }
+.sharing-receipt[data-state=error] { color: var(--danger) }
+.sharing-copy-feedback {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+  font-size: 11px; line-height: 1.7; color: var(--ok);
+}
+.sharing-copy-feedback:empty { display: none }
+.sharing-copy-feedback .link-action { font-size: 11px }
+
+.sharing-prompt-box {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px;
+  padding-top: 4px; font-size: 12px; color: var(--muted);
+}
+.sharing-usage-tag { font-size: 11px; font-weight: 500; color: var(--muted); white-space: nowrap }
+.sharing-usage-sample { font: 12px/1.6 var(--sans); color: var(--ink-2); overflow-wrap: anywhere }
+
+/* ---------- hairline tool rows ---------- */
+.sharing-clients { display: grid; gap: 4px }
+.sharing-clients-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line-soft) }
+.sharing-clients-head h3 { font-size: 13px; font-weight: 600; color: var(--ink) }
+.sharing-clients-sub { font-size: 11px; color: var(--muted) }
+.sharing-recheck { min-height: 30px; padding: 4px 8px; font-size: 11px }
+
+.sharing-clients-list { display: grid }
+.sharing-client {
+  display: grid; gap: 4px; padding: 13px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.sharing-client:last-child { border-bottom: 0 }
+.sharing-client[data-state="error"] .sharing-client-word { color: var(--danger) }
+.sharing-client-top { display: flex; align-items: center; justify-content: space-between; gap: 10px }
+.sharing-client-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0 }
+.sharing-client-word { font-size: 12px; font-weight: 550; color: var(--ink) }
+.sharing-client-hint { font-size: 12px; line-height: 1.65; color: var(--muted); overflow-wrap: anywhere }
+.sharing-client-btn { min-height: 30px; font-size: 12px; flex: none }
+
+/* ---------- collapsible optional clients & advanced controls ---------- */
+.sharing-more-clients, .sharing-advanced {
+  padding-top: 8px; border-top: 1px solid var(--line-soft);
+}
+.sharing-more-clients > summary, .sharing-advanced > summary {
+  cursor: pointer; min-height: 32px; display: list-item; align-content: center;
+  font-size: 12px; font-weight: 500; color: var(--muted); width: fit-content;
+}
+.sharing-more-clients > summary:hover, .sharing-advanced > summary:hover { color: var(--ink) }
+.sharing-more-clients[open] .sharing-clients-list { margin-top: 6px }
+.sharing-advanced-inner { display: grid; gap: 16px; padding-top: 12px }
+.sharing-advanced-inner h4, .sharing-advanced-inner h5 { margin: 0 0 6px; font-size: 12px; font-weight: 600; color: var(--ink-2) }
+.sharing-preview-wrap { display: grid; gap: 8px }
+.sharing-preview-body { display: grid; gap: 14px }
+.sharing-preview-block { display: grid; gap: 8px }
+.sharing-live-list, .sharing-receipt-list, .sharing-context-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px }
+.sharing-live-item, .sharing-context-item { padding: 9px 12px; border: 1px solid var(--line-soft); border-radius: var(--r-sm); background: var(--field); display: grid; gap: 4px }
+.sharing-live-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px }
+.sharing-live-sid { font: 11px/1.6 var(--mono); color: var(--ink-2); overflow-wrap: anywhere }
+.sharing-live-paths { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums }
+.sharing-live-objective { font-size: 12px; line-height: 1.65; color: var(--ink-2); overflow-wrap: anywhere }
+.sharing-receipt-item { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 7px 10px; border: 1px solid var(--line-soft); border-radius: var(--r-xs); background: var(--field); font-size: 11px; color: var(--ink-2); font-variant-numeric: tabular-nums }
+.sharing-receipt-time { margin-left: auto; color: var(--muted) }
+.sharing-command-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
+.sharing-command {
+  padding: 4px 9px; border: 1px solid var(--line); border-radius: var(--r-xs);
+  background: var(--field); font: 12px/1.5 var(--mono); color: var(--ink);
+}
+.sharing-location-list { margin: 0; padding-left: 16px; display: grid; gap: 4px; font: 11px/1.6 var(--mono); color: var(--muted); overflow-wrap: anywhere }
+
+/* ---------- empty & error states ---------- */
+.sharing-page-single {
+  display: flex; flex-direction: column; height: 100%; min-height: 0;
+  overflow-y: auto; scrollbar-width: thin; background: var(--surface);
+}
+.sharing-page-single .read-error { max-width: 560px; margin: auto }
+.sharing-empty { width: 100%; max-width: 560px; margin: auto; padding: clamp(24px, 6vh, 60px) 20px 44px }
+.sharing-empty .empty { padding: 0 }
+.sharing-empty .empty .form { width: 100%; max-width: 420px; margin-top: 16px; text-align: left }
+.sharing-empty .empty .form-actions { justify-content: flex-start }
+
+/* ---------- responsive ---------- */
+@media (max-width: 960px) {
+  .sharing-page { grid-template-columns: 248px minmax(0, 1fr) }
+  .sharing-detail-body { padding: 20px 24px 40px }
+}
+@media (max-width: 700px) {
+  .workspace.integration { height: 100%; min-height: 0; overflow-y: auto }
+  .sharing-page { display: block; height: auto; min-height: 100% }
+  .sharing-sidebar { overflow: visible; padding: 12px 16px 10px; border-right: 0; border-bottom: 1px solid var(--line) }
+  .sharing-side-fixed { padding-bottom: 10px }
+  .sharing-search .search-field { min-height: 44px; font-size: 16px }
+  .sharing-list {
+    flex: none; flex-direction: row; gap: 8px;
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior-inline: contain;
+    scroll-snap-type: x proximity; scrollbar-width: thin;
+    margin: 0 -16px; padding: 2px 16px 8px;
+  }
+  .sharing-project-item { flex: none; width: 204px }
+  .sharing-project { width: 204px; min-height: 62px; padding: 8px 10px; scroll-snap-align: start }
+  .sharing-fold > summary, .sharing-hidden-fold > summary, .sharing-add > summary { min-height: 44px }
+  .sharing-add-form input { min-height: 44px }
+  .sharing-fold-list {
+    max-height: none; flex-direction: row; gap: 8px;
+    overflow-x: auto; overscroll-behavior-inline: contain;
+    scroll-snap-type: x proximity; scrollbar-width: thin; padding: 2px 0 6px;
+  }
+  .sharing-fold-list .sharing-project-item { flex: none; width: 204px }
+  .sharing-detail { overflow: visible }
+  .sharing-detail-body { padding: 18px 16px 40px; gap: 18px }
+  .sharing-detail-name { font-size: 17px }
+  .sharing-head-tools { margin-left: 0; width: 100% }
+  .sharing-primary { width: 100%; min-height: 48px; font-size: 14px }
+  .sharing-copy, .sharing-recheck, .sharing-client-btn, .sharing-iso-copy,
+  .sharing-more-clients > summary, .sharing-advanced > summary, .sharing-prompt-box .link-action { min-height: 44px; min-width: 44px }
+  .sharing-iso-copy { width: 100% }
+  .sharing-page-single { overflow: visible }
+}
+@media (max-width: 380px) {
+  .sharing-project-item, .sharing-project { width: 184px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sharing-page *, .sharing-page-single * { transition: none !important; animation: none !important; scroll-behavior: auto !important }
+}
+@media (forced-colors: active) {
+  .sharing-project { border: 1px solid CanvasText }
+  .sharing-project[aria-pressed=true] { outline: 2px solid Highlight; outline-offset: -2px }
+  .sharing-primary { border: 2px solid ButtonText }
+  .status-dot { forced-color-adjust: none }
+}
