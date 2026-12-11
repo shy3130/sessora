@@ -652,7 +652,7 @@ try{
   // ---------- 7b. retired channels, unexpected RPCs, console, external ----------
   const retired=rpcCalls.filter(method=>method.startsWith('messages.')||method.startsWith('collab.')||method==='handoff.send');
   assert.deepEqual(retired,[],'UI must never call a retired execution channel');
-  const allowed=new Set(['handoff.prepare','info','ui.summary','db.metrics','maintenance.cleanup','project.create','project.resolve','project.context','project.sharing.get','sharing.receipts','activity.list','integration.open','integration.connect','integration.status','integration.overview','sessions.get','sessions.groups','sessions.list','sessions.read','sessions.search','sessions.exclude','sync.status','ingest.refresh','sources.discover','sources.add','agents.settings.get','agents.settings.set']);
+  const allowed=new Set(['handoff.prepare','info','app.update.check','ui.summary','db.metrics','maintenance.cleanup','project.create','project.resolve','project.context','project.sharing.get','sharing.receipts','activity.list','integration.open','integration.connect','integration.status','integration.overview','sessions.get','sessions.groups','sessions.list','sessions.read','sessions.search','sessions.exclude','sync.status','ingest.refresh','sources.discover','sources.add','agents.settings.get','agents.settings.set']);
   const unexpected=[...new Set(rpcCalls.filter(method=>!allowed.has(method)))];
   assert.deepEqual(unexpected,[],'UI RPCs stay inside the server allow-list');
   assert.deepEqual(external,[],'no external network requests');

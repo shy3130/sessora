@@ -16,7 +16,6 @@ edition = "2021"
 license = "MIT"
 description = "Local, read-only cross-agent session history hub for AI coding tools"
 repository = "https://github.com/shy3130/sessora"
-homepage = "https://github.com/shy3130/sessora"
 
 [workspace.dependencies]
 base64 = "0.22"
